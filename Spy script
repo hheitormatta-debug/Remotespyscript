@@ -673,7 +673,7 @@ function toggleMaximize()
 		disable.Size = UDim2.new(1, 0, 1, 0)
 		disable.BackgroundColor3 = Color3.new()
 		disable.BorderSizePixel = 0
-		disable.Text = 0
+		disable.Text = ""
 		disable.ZIndex = 3
 		disable.BackgroundTransparency = 1
 		disable.AutoButtonColor = false
@@ -921,11 +921,12 @@ function newRemote(type, name, args, remote, function_info, blocked, src, return
 	end
 
 	for _, existingLog in ipairs(logs) do
-		if existingLog.GenScript == generatedCode then
+		if existingLog.Name == name then
 			existingLog.Count = (existingLog.Count or 1) + 1
 			if existingLog.Log and existingLog.Log:FindFirstChild("Text") then
-				existingLog.Log.Text.Text = string.sub(existingLog.Name or name, 1, 30) .. " (" .. tostring(existingLog.Count) .. "x)"
+				existingLog.Log.Text.Text = string.sub(tostring(name), 1, 40) .. " (" .. tostring(existingLog.Count) .. "x)"
 			end
+			existingLog.GenScript = generatedCode
 			if selected == existingLog and codebox then
 				codebox:setRaw(generatedCode)
 			end
@@ -1905,7 +1906,7 @@ end, function()
 	end
 end)
 
-newButton("Clr Blacklist", function()
+newButton("Clear Blacklist", function()
 	return "Click to clear the blacklist"
 end, function()
 	blacklist = {}
